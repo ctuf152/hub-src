@@ -14,5 +14,13 @@
     "wrist_flex": 32.31,
     "wrist_roll": -98.59,
     "gripper": 90.51
+  },
+  "抓取位": {
+    "shoulder_pan": 2.11,
+    "shoulder_lift": -33.36,
+    "elbow_flex": 77.8,
+    "wrist_flex": -37.58,
+    "wrist_roll": -94.99,
+    "gripper": 100.0
   }
 }
