@@ -1,0 +1,4 @@
+# Python 编译产物
+__pycache__/
+*.py[cod]
+*$py.class
