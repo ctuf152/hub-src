@@ -9,12 +9,12 @@ from .robot import disconnect_robot, smooth_move
 
 # Home 位姿 — 手动摆好机械臂后用 get_state 采集
 HOME_POSITIONS = {
-    "shoulder_pan.pos": 3.34,
+    "shoulder_pan.pos": 1.54,
     "shoulder_lift.pos": -104.22,
-    "elbow_flex.pos": 95.74,
+    "elbow_flex.pos": 96.13,
     "wrist_flex.pos": 77.76,
-    "wrist_roll.pos": -102.37,
-    "gripper.pos": 0.84,
+    "wrist_roll.pos": -93.67,
+    "gripper.pos": 47.94,
 }
 
 

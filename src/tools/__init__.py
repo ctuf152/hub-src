@@ -14,8 +14,8 @@ MCP_HOST = "127.0.0.1"
 MCP_PORT = 8901
 
 # ---- 机械臂硬件配置 ----
-ROBOT_PORT = "/dev/robot_arm"
-ROBOT_ID = "my_follower"
+ROBOT_PORT = "COM9"
+ROBOT_ID = "follower_so100"
 
 # ---- 关节定义 ----
 JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
@@ -63,12 +63,21 @@ RS_WIDTH = 640
 RS_HEIGHT = 480
 RS_FPS = 30
 
-# ---- 腕上相机配置（普通 UVC RGB, Eye-in-Hand, 仅用于精抓像素对心） ----
-# 默认取普通相机范围的第一个节点（通常是 RGB 流）。
-# 若首个节点不出画面，用 wrist_cam_preview.py 按 n 键在范围内试探。
-WRIST_CAM_INDEX = WRIST_CAM_PORT_RANGE[0]
+# ---- 腕上相机配置（USB RGB, Eye-in-Hand，装在夹爪上）----
+# Windows 下 cv2.VideoCapture 的整数索引，直接改这里即可。
+WRIST_CAM_INDEX = 0
 WRIST_CAM_WIDTH = 640
 WRIST_CAM_HEIGHT = 480
+
+# ---- USB RGB 相机索引（Windows：cv2.VideoCapture 整数索引）----
+# 用 camera_probe.py 目视确认哪个 index 是全局/腕部，然后直接改这里。
+GLOBAL_CAM_INDEX = 1   # 全局相机（Eye-to-Hand，固定安装）
+GLOBAL_CAM_WIDTH = 640
+GLOBAL_CAM_HEIGHT = 480
+
+# ---- 相机曝光：-1 = 自动曝光（默认，靠预热收敛）；>=0 时设为手动曝光（DSHOW 负值，越小越暗）----
+GLOBAL_CAM_EXPOSURE = -1
+WRIST_CAM_EXPOSURE = -1
 
 # ---- YOLO 检测配置 ----
 YOLO_MODEL_PATH = str(Path(__file__).parent.parent / "yolov8n.pt")
@@ -123,7 +132,7 @@ def _load_marker_hsv():
         return
     try:
         import yaml
-        with open(p) as f:
+        with open(p, encoding="utf-8") as f:
             d = yaml.safe_load(f)
         MARKER_HSV_LOW = tuple(d["MARKER_HSV_LOW"])
         MARKER_HSV_HIGH = tuple(d["MARKER_HSV_HIGH"])
@@ -151,7 +160,7 @@ def _load_grasp_offset_base():
         return
     try:
         import yaml
-        with open(p) as f:
+        with open(p, encoding="utf-8") as f:
             d = yaml.safe_load(f)
         GRASP_OFFSET_EE = tuple(d["GRASP_OFFSET_EE"])
         GRASP_R_EE = d["GRASP_R_EE"]

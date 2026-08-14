@@ -1,11 +1,11 @@
 {
   "observPos": {
-    "shoulder_pan": 4.22,
-    "shoulder_lift": -45.41,
-    "elbow_flex": 94.51,
-    "wrist_flex": -32.31,
-    "wrist_roll": -102.29,
-    "gripper": 90.51
+    "shoulder_pan": 0.66,
+    "shoulder_lift": -46.77,
+    "elbow_flex": 95.08,
+    "wrist_flex": -32.13,
+    "wrist_roll": -91.47,
+    "gripper": 89.98
   },
   "observePos2": {
     "shoulder_pan": 5.01,

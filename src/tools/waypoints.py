@@ -25,14 +25,14 @@ def _load_waypoints() -> dict[str, dict[str, float]]:
     """从 JSON 文件加载路点。"""
     if not os.path.exists(WAYPOINTS_FILE):
         return {}
-    with open(WAYPOINTS_FILE) as f:
+    with open(WAYPOINTS_FILE, encoding="utf-8") as f:
         return json.load(f)
 
 
 def _save_waypoints(waypoints: dict) -> None:
     """保存路点到 JSON 文件。"""
     os.makedirs(os.path.dirname(WAYPOINTS_FILE), exist_ok=True)
-    with open(WAYPOINTS_FILE, "w") as f:
+    with open(WAYPOINTS_FILE, "w", encoding="utf-8") as f:
         json.dump(waypoints, f, indent=2, ensure_ascii=False)
 
 
