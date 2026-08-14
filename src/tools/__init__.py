@@ -6,7 +6,14 @@
   - 常量:   机械臂端口、关节名称等集中管理
 """
 
+import os
 from pathlib import Path
+
+# 模型权重/分词器均已本地缓存，强制 huggingface_hub 离线加载，避免联网超时。
+# 必须在任何 lerobot/huggingface_hub 导入之前设置：
+# huggingface_hub 在 import 时读取该变量并缓存，之后再设 env 无效。
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+
 from mcp.server.fastmcp import FastMCP
 
 # ---- MCP 服务配置 ----
