@@ -44,7 +44,7 @@ JOINT_NAMES = [
     "gripper",
 ]
 
-CAPTURE_DIR = Path(__file__).parent.parent / "data" / "captures"
+CAPTURE_DIR = Path(__file__).parent.parent.parent / "data" / "captures"
 
 
 def read_image(path: str) -> np.ndarray:
