@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-USB RGB 相机检测 / 预览程序（Windows，独立脚本，不依赖 mcp）。
+USB RGB 相机检测 / 预览程序（Linux/Windows，独立脚本，不依赖 mcp）。
 
 用途:
   1. 枚举本机可用的 USB 相机（OpenCV 整数索引 0..6）
@@ -28,14 +28,20 @@ WIDTH, HEIGHT = 640, 480
 WINDOW = "camera_probe"
 
 
+def camera_backend() -> int:
+    """按平台返回相机后端：Windows 用 DirectShow，其余（Linux）用 V4L2。"""
+    return cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_V4L2
+
+
 def open_cap(index: int):
-    cap = cv2.VideoCapture(index, cv2.CAP_DSHOW)
+    cap = cv2.VideoCapture(index, camera_backend())
     if not cap.isOpened():
         cap.release()
         return None
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, WIDTH)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, HEIGHT)
-    cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+    if sys.platform == "win32":
+        cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
     return cap
 
 

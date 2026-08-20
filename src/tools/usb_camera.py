@@ -10,6 +10,7 @@ USB RGB 相机封装（全局 Eye-to-Hand + 腕部 Eye-in-Hand，均用 OpenCV V
 """
 
 import logging
+import os
 import threading
 import time
 from datetime import datetime
@@ -47,16 +48,19 @@ WARMUP_DELAY_S = 0.05
 class USBCamera:
     """单个 USB RGB 相机：打开 + 抓最新帧。"""
 
-    def __init__(self, name: str, index: int, width: int, height: int, exposure: int = -1):
+    def __init__(self, name: str, index: int | str, width: int, height: int, exposure: int = -1):
         self.name = name
         self.index = index
-        self.cap = cv2.VideoCapture(index, cv2.CAP_DSHOW)
+        # Windows 用 DirectShow，Linux 用 V4L2（CAP_PROP_BUFFERSIZE 仅 Windows 支持）
+        backend = cv2.CAP_DSHOW if os.name == "nt" else cv2.CAP_V4L2
+        self.cap = cv2.VideoCapture(index, backend)
         if not self.cap.isOpened():
             self.cap.release()
             raise RuntimeError(f"无法打开相机 {name} (index={index})")
         self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
         self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
-        self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        if os.name == "nt":
+            self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
         if exposure >= 0:
             # 手动曝光：DSHOW 下 CAP_PROP_EXPOSURE 取负值(log2 秒)，越小越暗
             self.cap.set(cv2.CAP_PROP_AUTO_EXPOSURE, 0)
@@ -68,7 +72,7 @@ class USBCamera:
             self.cap.read()
             time.sleep(WARMUP_DELAY_S)
         logger.info(
-            "USB camera '%s' started: index=%d %dx%d exposure=%s",
+            "USB camera '%s' started: index=%s %dx%d exposure=%s",
             name, index, self.width, self.height,
             "manual" if exposure >= 0 else "auto",
         )
@@ -90,7 +94,7 @@ class USBCamera:
         logger.info("USB camera '%s' released", self.name)
 
 
-def _get_camera(name: str, index: int, width: int, height: int, exposure: int = -1) -> "USBCamera":
+def _get_camera(name: str, index: int | str, width: int, height: int, exposure: int = -1) -> "USBCamera":
     with _lock:
         if name not in _cameras:
             _cameras[name] = USBCamera(name, index, width, height, exposure)

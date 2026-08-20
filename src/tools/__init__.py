@@ -21,7 +21,7 @@ MCP_HOST = "127.0.0.1"
 MCP_PORT = 8901
 
 # ---- 机械臂硬件配置 ----
-ROBOT_PORT = "COM9"
+ROBOT_PORT = "/dev/ttyACM0"
 ROBOT_ID = "follower_so100"
 
 # ---- 关节定义 ----
@@ -72,13 +72,13 @@ RS_FPS = 30
 
 # ---- 腕上相机配置（USB RGB, Eye-in-Hand，装在夹爪上）----
 # Windows 下 cv2.VideoCapture 的整数索引，直接改这里即可。
-WRIST_CAM_INDEX = 0
+WRIST_CAM_INDEX = "/dev/video0"
 WRIST_CAM_WIDTH = 640
 WRIST_CAM_HEIGHT = 480
 
 # ---- USB RGB 相机索引（Windows：cv2.VideoCapture 整数索引）----
 # 用 camera_probe.py 目视确认哪个 index 是全局/腕部，然后直接改这里。
-GLOBAL_CAM_INDEX = 1   # 全局相机（Eye-to-Hand，固定安装）
+GLOBAL_CAM_INDEX = "/dev/video2"  # 全局相机（Eye-to-Hand，固定安装）
 GLOBAL_CAM_WIDTH = 640
 GLOBAL_CAM_HEIGHT = 480
 
