@@ -77,13 +77,20 @@ class USBCamera:
             "manual" if exposure >= 0 else "auto",
         )
 
-    def capture(self, flush: int = 3) -> np.ndarray:
-        """抓一帧最新 BGR 图。flush: 先连读几帧排空驱动缓冲，避免拿到旧帧。"""
+    def capture(self, flush: int = 3, delay: float = 0.0) -> np.ndarray:
+        """抓一帧最新 BGR 图。
+
+        flush: 先连读几帧排空驱动缓冲，避免拿到旧帧。
+        delay: 帧间等待秒数；>0 时让相机真正产出新帧，更彻底地丢弃缓冲旧帧
+               （适合隔一段时间才抓一次的 capture_image；VLA 连续推理传默认即可）。
+        """
         frame = None
-        for _ in range(max(1, flush)):
+        for i in range(max(1, flush)):
             ok, frame = self.cap.read()
             if not ok:
                 raise RuntimeError(f"相机 {self.name} 读帧失败")
+            if delay > 0 and i < flush - 1:
+                time.sleep(delay)
         return frame
 
     def stop(self) -> None:
@@ -125,7 +132,8 @@ def get_wrist_camera() -> "USBCamera":
 )
 def capture_image(camera: str = "global") -> dict[str, Any]:
     cam = get_global_camera() if camera == "global" else get_wrist_camera()
-    img = cam.capture()
+    # 偶发抓图：多读几帧并隔帧等待，排空 V4L2 缓冲拿到最新帧，避免返回旧画面
+    img = cam.capture(flush=10, delay=0.03)
     CAPTURE_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     path = CAPTURE_DIR / f"{camera}_{ts}.jpg"

@@ -78,7 +78,7 @@ WRIST_CAM_HEIGHT = 480
 
 # ---- USB RGB 相机索引（Windows：cv2.VideoCapture 整数索引）----
 # 用 camera_probe.py 目视确认哪个 index 是全局/腕部，然后直接改这里。
-GLOBAL_CAM_INDEX = "/dev/video2"  # 全局相机（Eye-to-Hand，固定安装）
+GLOBAL_CAM_INDEX = "/dev/video3"  # 全局相机（Eye-to-Hand，固定安装）
 GLOBAL_CAM_WIDTH = 640
 GLOBAL_CAM_HEIGHT = 480
 
